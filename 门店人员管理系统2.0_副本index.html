@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店员工信息表</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .store-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .store-btn {
+            padding: 8px 16px;
+            background-color: #ecf0f1;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #2c3e50;
+        }
+        
+        .store-btn:hover {
+            background-color: #d6dbdf;
+        }
+        
+        .store-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .download-btn {
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            color: #3498db;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        thead {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        th {
+            padding: 18px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #f1f1f1;
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        td {
+            padding: 15px 12px;
+            vertical-align: top;
+        }
+        
+        .store-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .store-id {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 3px;
+        }
+        
+        .employee-name {
+            font-weight: 600;
+            color: #3498db;
+        }
+        
+        .position {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .position-store-manager {
+            background-color: #ffebee;
+            color: #e53935;
+        }
+        
+        .position-assistant {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .position-full-time {
+            background-color: #e8f5e9;
+            color: #43a047;
+        }
+        
+        .position-part-time {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .tag {
+            padding: 4px 10px;
+            background-color: #f1f8ff;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #0366d6;
+        }
+        
+        .tag.personality {
+            background-color: #f3e5f5;
+            color: #8e24aa;
+        }
+        
+        .tag.ability {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .highlight {
+            background-color: #fffde7;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 1100px) {
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-store"></i> 门店员工信息管理系统</h1>
+            <p class="subtitle">四家门店员工详细信息汇总表</p>
+        </header>
+        
+        <div class="controls">
+            <div class="store-filter">
+                <button class="store-btn active" data-store="all">全部门店</button>
+                <button class="store-btn" data-store="920563">华富南门店</button>
+                <button class="store-btn" data-store="912348">海华店</button>
+                <button class="store-btn" data-store="916806">二中店</button>
+                <button class="store-btn" data-store="948638">东市场店</button>
+            </div>
+            
+            <button class="download-btn" id="downloadBtn">
+                <i class="fas fa-download"></i> 下载表格 (CSV)
+            </button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalEmployees">16</h3>
+                <p>员工总数</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="fullTimeCount">4</h3>
+                <p>全职员工</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="partTimeCount">8</h3>
+                <p>兼职员工</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="storeManagerCount">4</h3>
+                <p>店长/店助</p>
+            </div>
+        </div>
+        
+        <table id="employeeTable">
+            <thead>
+                <tr>
+                    <th width="15%">门店名称</th>
+                    <th width="10%">门店编号</th>
+                    <th width="12%">姓名/职位</th>
+                    <th width="7%">年龄</th>
+                    <th width="12%">入职时间</th>
+                    <th width="22%">性格特点</th>
+                    <th width="22%">能力表现</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- 数据将通过JavaScript动态插入 -->
+            </tbody>
+        </table>
+        
+        <footer>
+            <p>数据更新时间: 2025年1月 | 共计4家门店，16名员工信息</p>
+            <p>注: 颜色标识: <span class="position position-store-manager">店长</span> 
+            <span class="position position-assistant">店助</span> 
+            <span class="position position-full-time">全职</span> 
+            <span class="position position-part-time">兼职</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // 员工数据
+        const employeeData = [
+            {
+                storeId: "920563",
+                storeName: "华富南门",
+                name: "张超",
+                position: "店助",
+                age: 21,
+                joinTime: "23年入职",
+                personality: ["本地人", "做事认真", "负责", "灵活", "人缘好"],
+                ability: ["大店长评价很高"],
+                notes: ""
+            },
+            {
+                storeId: "920563",
+                storeName: "华富南门",
+                name: "赵硕",
+                position: "全职",
+                age: 29,
+                joinTime: "22年入职",
+                personality: ["本地人", "外向", "直白", "脾气偏犟", "工作态度认真"],
+                ability: ["专职早开7:30-16:30", "有一点粗心"],
+                notes: "初中"
+            },
+            {
+                storeId: "920563",
+                storeName: "华富南门",
+                name: "滕金书",
+                position: "兼职",
+                age: 19,
+                joinTime: "25年6月入职",
+                personality: ["本地人", "黑河学院", "外向", "沉稳", "热爱工作"],
+                ability: ["干活做事认真", "偶尔马虎"],
+                notes: ""
+            },
+            {
+                storeId: "920563",
+                storeName: "华富南门",
+                name: "刘思含",
+                position: "兼职",
+                age: 21,
+                joinTime: "25年寒假入职",
+                personality: ["本地人", "大庆上学", "外向", "记忆力好"],
+                ability: ["两天学会后场", "学习效率高", "做事认真"],
+                notes: ""
+            },
+            {
+                storeId: "912348",
+                storeName: "海华店",
+                name: "孙可欣",
+                position: "店助",
+                age: 23,
+                joinTime: "20年末入职",
+                personality: ["本地人", "慢热", "有些严格"],
+                ability: ["主要负责收银，推周边", "做事认真"],
+                notes: ""
+            },
+            {
+                storeId: "912348",
+                storeName: "海华店",
+                name: "贾慧妍",
+                position: "全职",
+                age: 27,
+                joinTime: "24年入职",
+                personality: ["本地人", "外向", "刺头", "只听店长", "有小团体"],
+                ability: ["主要负责早开、后场", "有点粗心", "有点偷懒", "责任心不强"],
+                notes: "融不进去集体"
+            },
+            {
+                storeId: "912348",
+                storeName: "海华店",
+                name: "朱慧博",
+                position: "兼职",
+                age: 17,
+                joinTime: "25年暑假入职",
+                personality: ["本地人", "牡丹江上学", "外向", "听话", "遵守规则", "融入团体"],
+                ability: ["慢工出细活", "负责细心"],
+                notes: ""
+            },
+            {
+                storeId: "912348",
+                storeName: "海华店",
+                name: "宋文博",
+                position: "兼职",
+                age: 16,
+                joinTime: "刚入职一周多",
+                personality: ["本地人", "内向", "听话"],
+                ability: ["做事能力不强", "眼里没活"],
+                notes: ""
+            },
+            {
+                storeId: "912348",
+                storeName: "海华店",
+                name: "单雨菲",
+                position: "兼职",
+                age: 22,
+                joinTime: "24年入职",
+                personality: ["本地人", "外向", "自来熟", "大大咧咧", "爱记仇"],
+                ability: ["干活不错", "深得店长信任", "做事快、利索", "主要负责做餐和后场"],
+                notes: "寒暑假才来"
+            },
+            {
+                storeId: "916806",
+                storeName: "二中店",
+                name: "孟庆育",
+                position: "店助",
+                age: "未知",
+                joinTime: "23年6月入职",
+                personality: ["本地人", "性格慢热", "对员工比较严格"],
+                ability: ["干活利索、肯干", "一般都是自己搬货"],
+                notes: ""
+            },
+            {
+                storeId: "916806",
+                storeName: "二中店",
+                name: "白靖宇",
+                position: "全职",
+                age: 42,
+                joinTime: "21年入职",
+                personality: ["性格直白", "爽快", "外向", "严厉", "态度端正"],
+                ability: ["专门早开7:30-16:30", "做事认真", "有时候会粗心"],
+                notes: ""
+            },
+            {
+                storeId: "916806",
+                storeName: "二中店",
+                name: "杨美婷",
+                position: "兼职",
+                age: 18,
+                joinTime: "25年夏天入职",
+                personality: ["开朗外向"],
+                ability: ["慢工出细活", "不出错", "细心"],
+                notes: "寒假刚回来"
+            },
+            {
+                storeId: "916806",
+                storeName: "二中店",
+                name: "申语嫣",
+                position: "兼职",
+                age: 18,
+                joinTime: "25年夏天入职",
+                personality: ["性格外向"],
+                ability: ["做事效率更高"],
+                notes: "寒假刚回来"
+            },
+            {
+                storeId: "948638",
+                storeName: "东市场店",
+                name: "许多",
+                position: "店助",
+                age: 21,
+                joinTime: "21年入职",
+                personality: ["非常活泼", "性格比较情绪化", "忘性大", "爱玩"],
+                ability: ["管理能力比较强", "会俄语", "会跳舞", "有经营自媒体账号经验"],
+                notes: ""
+            },
+            {
+                storeId: "948638",
+                storeName: "东市场店",
+                name: "石博玉",
+                position: "全职",
+                age: 17,
+                joinTime: "25年9月入职",
+                personality: ["内敛腼腆", "执行力强"],
+                ability: ["工作能力强"],
+                notes: ""
+            },
+            {
+                storeId: "948638",
+                storeName: "东市场店",
+                name: "王禹谣",
+                position: "兼职",
+                age: 20,
+                joinTime: "25年7月入职",
+                personality: ["性格活泼", "擅长与顾客交流"],
+                ability: ["潜在收银培养", "会唱歌跳舞喊麦", "有经营自媒体账号经验"],
+                notes: ""
+            },
+            {
+                storeId: "948638",
+                storeName: "东市场店",
+                name: "朱婉擎",
+                position: "兼职",
+                age: "未知",
+                joinTime: "25年7月入职",
+                personality: ["内向慢热", "细心"],
+                ability: ["工作能力强", "执行力强"],
+                notes: ""
+            }
+        ];
+
+        // 统计数据
+        function updateStats() {
+            const totalEmployees = employeeData.length;
+            const fullTimeCount = employeeData.filter(emp => emp.position === "全职").length;
+            const partTimeCount = employeeData.filter(emp => emp.position === "兼职").length;
+            const storeManagerCount = employeeData.filter(emp => emp.position === "店长" || emp.position === "店助").length;
+            
+            document.getElementById("totalEmployees").textContent = totalEmployees;
+            document.getElementById("fullTimeCount").textContent = fullTimeCount;
+            document.getElementById("partTimeCount").textContent = partTimeCount;
+            document.getElementById("storeManagerCount").textContent = storeManagerCount;
+        }
+
+        // 生成表格行
+        function generateTableRows(filterStoreId = "all") {
+            const tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = "";
+            
+            const filteredData = filterStoreId === "all" 
+                ? employeeData 
+                : employeeData.filter(emp => emp.storeId === filterStoreId);
+            
+            filteredData.forEach(employee => {
+                const row = document.createElement("tr");
+                row.setAttribute("data-store", employee.storeId);
+                
+                // 职位样式类
+                let positionClass = "";
+                if (employee.position === "店长") positionClass = "position-store-manager";
+                else if (employee.position === "店助") positionClass = "position-assistant";
+                else if (employee.position === "全职") positionClass = "position-full-time";
+                else if (employee.position === "兼职") positionClass = "position-part-time";
+                
+                // 性格特点标签
+                const personalityTags = employee.personality.map(trait => 
+                    `<span class="tag personality">${trait}</span>`
+                ).join("");
+                
+                // 能力表现标签
+                const abilityTags = employee.ability.map(ability => 
+                    `<span class="tag ability">${ability}</span>`
+                ).join("");
+                
+                // 添加备注信息
+                let notesHtml = "";
+                if (employee.notes) {
+                    notesHtml = `<div class="tags"><span class="tag">${employee.notes}</span></div>`;
+                }
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="store-name">${employee.storeName}</div>
+                    </td>
+                    <td>
+                        <div class="store-id">${employee.storeId}</div>
+                    </td>
+                    <td>
+                        <div class="employee-name">${employee.name}</div>
+                        <span class="position ${positionClass}">${employee.position}</span>
+                        ${notesHtml}
+                    </td>
+                    <td>${employee.age}</td>
+                    <td>${employee.joinTime}</td>
+                    <td>
+                        <div class="tags">
+                            ${personalityTags}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="tags">
+                            ${abilityTags}
+                        </div>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            updateStats();
+        }
+
+        // 初始化表格
+        document.addEventListener("DOMContentLoaded", function() {
+            generateTableRows();
+            
+            // 门店筛选按钮事件
+            const storeButtons = document.querySelectorAll(".store-btn");
+            storeButtons.forEach(button => {
+                button.addEventListener("click", function() {
+                    // 移除所有按钮的active类
+                    storeButtons.forEach(btn => btn.classList.remove("active"));
+                    
+                    // 给当前点击的按钮添加active类
+                    this.classList.add("active");
+                    
+                    // 根据data-store属性筛选表格
+                    const storeId = this.getAttribute("data-store");
+                    generateTableRows(storeId);
+                });
+            });
+            
+            // 下载按钮事件
+            document.getElementById("downloadBtn").addEventListener("click", function() {
+                downloadTableAsCSV();
+            });
+        });
+
+        // 下载为CSV文件
+        function downloadTableAsCSV() {
+            let csvContent = "门店名称,门店编号,姓名,职位,年龄,入职时间,性格特点,能力表现,备注\n";
+            
+            employeeData.forEach(employee => {
+                const personalityStr = employee.personality.join("; ");
+                const abilityStr = employee.ability.join("; ");
+                const notes = employee.notes || "";
+                
+                const row = [
+                    `"${employee.storeName}"`,
+                    employee.storeId,
+                    `"${employee.name}"`,
+                    employee.position,
+                    employee.age,
+                    `"${employee.joinTime}"`,
+                    `"${personalityStr}"`,
+                    `"${abilityStr}"`,
+                    `"${notes}"`
+                ].join(",");
+                
+                csvContent += row + "\n";
+            });
+            
+            const blob = new Blob(["\ufeff" + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute("href", url);
+            link.setAttribute("download", "门店员工信息表.csv");
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // 显示下载成功提示
+            const downloadBtn = document.getElementById("downloadBtn");
+            const originalHTML = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '<i class="fas fa-check"></i> 下载完成';
+            downloadBtn.style.backgroundColor = '#27ae60';
+            
+            setTimeout(() => {
+                downloadBtn.innerHTML = originalHTML;
+                downloadBtn.style.backgroundColor = '';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
